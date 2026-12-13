@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Aroma Bakery - Beranda</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <h1 class="logo">L'Aroma Bakery</h1>
+      <nav aria-label="Navigasi Utama">
+        <ul>
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="katalog.html">Katalog Roti &amp; Kue</a></li>
+          <li><a href="pesanan.html">Pesanan (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Ganti Mode Tema">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h2>Roti &amp; Kue Segar Setiap Hari</h2>
+          <p>Dipanggang dengan bahan pilihan berkualitas tinggi oleh baker kami untuk menemani momen spesial Anda.</p>
+          <a href="katalog.html" class="btn">Lihat Katalog &amp; Pesan</a>
+        </div>
+
+        <div class="hero-showcase-stack">
+          <!-- Animasi Pembuat Roti (Baker) -->
+          <div class="baker-stage" aria-label="Animasi pembuat roti sedang menguleni adonan">
+            <div class="steam-group" aria-hidden="true">
+              <span class="steam-line s1"></span>
+              <span class="steam-line s2"></span>
+              <span class="steam-line s3"></span>
+            </div>
+
+            <svg class="baker-svg" viewBox="0 0 220 175" role="img" aria-label="Ilustrasi animasi baker menguleni roti">
+              <!-- Meja adonan -->
+              <rect x="20" y="126" width="180" height="14" rx="7" fill="#C89D66" />
+              <rect x="34" y="140" width="14" height="24" rx="4" fill="#8B5A2B" />
+              <rect x="172" y="140" width="14" height="24" rx="4" fill="#8B5A2B" />
+
+              <!-- Adonan roti yang mengembang lembut -->
+              <g class="dough-anim">
+                <ellipse cx="132" cy="118" rx="34" ry="15" fill="#F3DEC0" stroke="#C89D66" stroke-width="2" />
+                <path d="M114 114 Q132 106 150 114" fill="none" stroke="#A84A28" stroke-width="2" stroke-linecap="round" />
+              </g>
+
+              <!-- Badan & Celemek Baker -->
+              <path d="M62 126 Q66 86 88 86 Q110 86 114 126 Z" fill="#FFFDF9" stroke="#E9DFD1" stroke-width="2" />
+              <path d="M74 96 L102 96 L100 126 L76 126 Z" fill="#A84A28" />
+
+              <!-- Kepala Baker -->
+              <circle cx="88" cy="64" r="17" fill="#F7CFA8" />
+              <!-- Topi Koki -->
+              <path d="M71 53 Q66 34 82 34 Q88 26 96 34 Q110 34 105 53 Z" fill="#FFFDF9" stroke="#E9DFD1" stroke-width="2" />
+              <rect x="73" y="48" width="30" height="7" rx="3" fill="#FFFDF9" stroke="#E9DFD1" stroke-width="1.5" />
+              <!-- Mata & Senyum -->
+              <circle cx="83" cy="64" r="2" fill="#261912" />
+              <circle cx="94" cy="64" r="2" fill="#261912" />
+              <path d="M85 70 Q89 74 93 70" fill="none" stroke="#261912" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Lengan Baker yang Menguleni -->
+              <g class="baker-arm-anim">
+                <path d="M98 95 Q118 98 128 111" fill="none" stroke="#F7CFA8" stroke-width="8" stroke-linecap="round" />
+                <circle cx="130" cy="112" r="5.5" fill="#F7CFA8" />
+              </g>
+            </svg>
+
+            <div class="baker-caption">
+              <strong>Chef Baker L'Aroma</strong>
+              <span>Menguleni adonan hangat setiap pagi</span>
+            </div>
+          </div>
+
+          <!-- Galeri Roti Beranimasi -->
+          <div class="hero-bread-showcase" aria-label="Galeri Roti Beranimasi">
+            <figure class="anim-bread-item anim-delay-1">
+              <img src="img/roti-sobek.jpg" alt="Roti Sobek Lembut" onerror="this.src='https://placehold.co/160x160/F5ECE0/2B1C14?text=Roti+Sobek';">
+              <figcaption>Roti Sobek</figcaption>
+            </figure>
+            <figure class="anim-bread-item anim-delay-2">
+              <img src="img/croissant.jpg" alt="Croissant Butter" onerror="this.src='https://placehold.co/160x160/F5ECE0/2B1C14?text=Croissant';">
+              <figcaption>Croissant</figcaption>
+            </figure>
+            <figure class="anim-bread-item anim-delay-3">
+              <img src="img/roti-gandum.jpg" alt="Roti Tawar Gandum" onerror="this.src='https://placehold.co/160x160/F5ECE0/2B1C14?text=Roti+Gandum';">
+              <figcaption>Roti Gandum</figcaption>
+            </figure>
+            <figure class="anim-bread-item anim-delay-4">
+              <img src="img/cinnamon-roll.jpg" alt="Cinnamon Roll Glazed" onerror="this.src='https://placehold.co/160x160/F5ECE0/2B1C14?text=Cinnamon+Roll';">
+              <figcaption>Cinnamon Roll</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container features">
+      <h2>Mengapa Memilih Kami?</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div class="feature-thumb-wrap">
+            <img src="img/roti-sobek.jpg" alt="Roti segar dari oven" class="feature-thumb anim-float-slow" onerror="this.src='https://placehold.co/120x120/F5ECE0/2B1C14?text=Oven';">
+          </div>
+          <h3>Fresh from the Oven</h3>
+          <p>Semua roti dan kue dipanggang setiap pagi tanpa bahan pengawet.</p>
+        </article>
+        <article class="card">
+          <div class="feature-thumb-wrap">
+            <img src="img/danish-pastry.jpg" alt="Aneka varian roti dan pastry" class="feature-thumb anim-float-medium" onerror="this.src='https://placehold.co/120x120/F5ECE0/2B1C14?text=Pastry';">
+          </div>
+          <h3>Varian Lengkap</h3>
+          <p>Tersedia berbagai pilihan rasa roti manis, pastry, dan kue ulang tahun.</p>
+        </article>
+        <article class="card">
+          <div class="feature-thumb-wrap">
+            <img src="img/pain-au-chocolat.jpg" alt="Pemesanan roti praktis" class="feature-thumb anim-float-fast" onerror="this.src='https://placehold.co/120x120/F5ECE0/2B1C14?text=Order';">
+          </div>
+          <h3>Pemesanan Mudah</h3>
+          <p>Pilih varian, tentukan jumlah, dan hitung total pembayaran langsung secara online.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 L'Aroma Bakery | Project UAS Pemrograman Web 1</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

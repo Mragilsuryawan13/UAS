@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Aroma Bakery - Katalog</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <h1 class="logo">L'Aroma Bakery</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="katalog.html" class="active">Katalog Roti &amp; Kue</a></li>
+          <li><a href="pesanan.html">Pesanan (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Ganti Mode Tema">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="katalog-header">
+      <span class="kicker-tag">FRESH FROM THE OVEN</span>
+      <h2>Katalog Roti &amp; Kue</h2>
+      <p>Cari nama roti atau kue favorit, pilih kategori, lalu tentukan varian dan jumlah pesanan Anda.</p>
+
+      <div class="katalog-toolbar">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="search-produk"
+            class="search-input"
+            placeholder="Cari nama roti, croissant, tart, atau varian..."
+            aria-label="Cari nama produk"
+          >
+          <button type="button" id="clear-search" class="clear-search-btn" aria-label="Hapus pencarian" style="display: none;">&times;</button>
+        </div>
+
+        <div class="filter-buttons">
+          <button type="button" class="filter-btn active" data-kategori="semua">Semua (8)</button>
+          <button type="button" class="filter-btn" data-kategori="roti">Roti</button>
+          <button type="button" class="filter-btn" data-kategori="pastry">Pastry</button>
+          <button type="button" class="filter-btn" data-kategori="kue">Kue</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="katalog-list" class="grid-3"></section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 L'Aroma Bakery | Project UAS Pemrograman Web 1</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

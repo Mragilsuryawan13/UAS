@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Aroma Bakery - Pesanan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <h1 class="logo">L'Aroma Bakery</h1>
+      <nav aria-label="Navigasi Utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="katalog.html">Katalog Roti &amp; Kue</a></li>
+          <li><a href="pesanan.html" class="active">Pesanan (<span id="cart-count">0</span>)</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" class="theme-btn" aria-label="Ganti Mode Tema">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container pesanan-layout">
+    <section class="keranjang-section">
+      <span class="kicker-tag">KERANJANG ANDA</span>
+      <h2>Daftar Pesanan</h2>
+      <div id="keranjang-list"></div>
+
+      <div class="total-box">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong id="subtotal-harga">Rp 0</strong>
+        </div>
+        <div class="summary-line">
+          <span>PPN (10%)</span>
+          <strong id="ppn-harga">Rp 0</strong>
+        </div>
+        <div class="summary-line">
+          <span>Biaya Antar Pesanan</span>
+          <strong id="ongkir-harga">Rp 0</strong>
+        </div>
+        <div class="summary-line grand-total">
+          <span>Total Pembayaran</span>
+          <span id="total-harga">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="riwayat-section" style="margin-top: 2.2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <div>
+            <span class="kicker-tag">ARSIP TRANSAKSI</span>
+            <h2 style="margin-bottom: 0.25rem;">Riwayat Pesanan</h2>
+          </div>
+          <button type="button" id="btn-hapus-riwayat" class="btn-hapus" style="display: none;">Hapus Riwayat</button>
+        </div>
+        <div id="riwayat-list" style="margin-top: 1rem;"></div>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <span class="kicker-tag">CHECKOUT CEPAT</span>
+      <h2>Data Pemesan</h2>
+      <form id="form-pemesanan" novalidate>
+        <div class="form-group">
+          <label for="tipe-pesanan">Tipe Pesanan *</label>
+          <select id="tipe-pesanan">
+            <option value="">-- Pilih Tipe Pesanan --</option>
+            <option value="Makan di Tempat">Makan di Tempat (Dine-In)</option>
+            <option value="Antar Pesanan">Antar Pesanan (Delivery)</option>
+          </select>
+          <small class="error-msg" id="err-tipe"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="nama">Nama Lengkap *</label>
+          <input type="text" id="nama" placeholder="Contoh: Nisa Amelia">
+          <small class="error-msg" id="err-nama"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="telepon">Nomor WhatsApp / HP *</label>
+          <input type="tel" id="telepon" placeholder="Contoh: 08123456789">
+          <small class="error-msg" id="err-telepon"></small>
+        </div>
+
+        <div class="form-group" id="group-meja" style="display: none;">
+          <label for="nomor-meja">Nomor Meja *</label>
+          <input type="text" id="nomor-meja" placeholder="Contoh: Meja 04">
+          <small class="error-msg" id="err-meja"></small>
+        </div>
+
+        <div class="form-group" id="group-alamat" style="display: none;">
+          <label for="alamat">Alamat Pengiriman *</label>
+          <textarea id="alamat" rows="3" placeholder="Masukkan alamat lengkap pengiriman"></textarea>
+          <small class="error-msg" id="err-alamat"></small>
+        </div>
+
+        <div class="form-group order-note-group">
+          <label for="customer-note" class="note-label">Catatan Ucapan / Request Khusus (Opsional)</label>
+          <textarea
+            id="customer-note"
+            class="note-input"
+            rows="3"
+            maxlength="180"
+            placeholder="Contoh: Tulis 'Happy Birthday Ibu' di kue tart, potong 8 bagian, atau kurangi manis..."
+          ></textarea>
+          <div class="note-helper">
+            <span>Ucapan kue &amp; permintaan khusus</span>
+            <span id="note-char-count">0/180</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pembayaran">Metode Pembayaran *</label>
+          <select id="pembayaran">
+            <option value="">-- Pilih Metode --</option>
+            <option value="Transfer Bank">Transfer Bank (BCA / Mandiri)</option>
+            <option value="QRIS">QRIS</option>
+            <option value="COD">Bayar di Tempat (COD / Kasir)</option>
+          </select>
+          <small class="error-msg" id="err-pembayaran"></small>
+        </div>
+
+        <button type="submit" class="btn btn-full">Konfirmasi &amp; Buat Pesanan</button>
+      </form>
+
+      <div id="struk-pesanan" class="struk-box" style="display: none;"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 L'Aroma Bakery | Project UAS Pemrograman Web 1</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
